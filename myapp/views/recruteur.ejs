@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="/stylesheets/recruteur.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Recruteur</title>
+</head>
+<body>
+  <% include navbar_candidat %>
+      <div class="grid-container">
+
+        <div class="devenirRecruteur">
+          <h1>Devenir Recruteur</h1>
+          <div class="rejoindreOrga">
+            <h5>Rejoindre une organisation</h5>
+            <form action="/recruteur/demande_organisation" method="post">
+              <label for="nomOrga">Nom de l'organisation :</label><br>
+              <input type="text" id="nomOrga" name="nomOrga" required><br>
+              <input type="submit" value="Envoyer la demande">
+            </form>
+            <% if (typeof error !== 'undefined') { %>
+              <div class="error-message"><%= error %></div>
+            <% } %>
+            <% if (typeof success !== 'undefined') { %>
+                <div class="success-message"><%= success %></div>
+            <% } %>
+          </div>
+          <div class="creerOrga">
+            <h5>Creer une organisation</h5>
+            <form action="/recruteur/creer_organisation" method="post">
+              <label for="siren">Siren :</label><br>
+              <input type="text" id="siren" name="siren" required><br>
+              <label for="nomOrga">Nom de l'organisation :</label><br>
+              <input type="text" id="nomOrga" name="nomOrga" required><br>
+              <label for="typeOrga">Type d'organisation :</label><br>
+              <select id="typeOrga" name="typeOrga" required>
+                <option value="">Sélectionnez le type d'organisation</option>
+                <option value="association">Association</option>
+                <option value="eurl">EURL</option>
+                <option value="sarl">SARL</option>
+                <option value="sasu">SASU</option>
+                <option value="autre">Autre</option>
+              </select><br>
+              <label for="siegeSocial">Siège social :</label><br>
+              <input type="text" id="siegeSocial" name="siegeSocial" required><br>
+              <input type="submit" value="Créer l'organisation">
+            </form>
+          </div>
+        </div>
+
+      </div>
+
+
+</body>
+</html>

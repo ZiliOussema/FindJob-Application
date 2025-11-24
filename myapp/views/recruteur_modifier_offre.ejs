@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="/stylesheets/recruteur_ajouter_offre.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Recruteur - Modifier Offre</title>
+</head>
+<body> 
+    <% include navbar_recruteur %>
+    <div class="ajouterOffre">
+        <h1>Modifier une offre</h1>
+        <div class="creerOrga">
+            <form action="/recruteur/modifier_offre_submit" method="POST">
+                <div class="form-group">
+                    <label for="etat">État de l'offre :</label><br>
+                    <select id="etat" name="etat">
+                        <option value="non publiee" <%= offre.etat === 'non publiee' ? 'selected' : '' %>>Non publiée</option>
+                        <option value="publiee" <%= offre.etat === 'publiee' ? 'selected' : '' %>>Publiée</option>
+                        <option value="expiree" <%= offre.etat === 'expiree' ? 'selected' : '' %>>Expirée</option>
+                    </select><br><br>
+                </div>
+                <div class="form-group">
+                    <label for="indication">Indication</label>
+                    <input type="text" class="form-control" id="indication" name="indication" value="<%= offre.indication %>">
+                </div>
+                <div class="form-group">
+                    <label for="nbPiece">Nombre de pièces</label>
+                    <input type="number" class="form-control" id="nbPiece" name="nbPiece" value="<%= offre.nb_piece %>">
+                </div>
+                <div class="form-group">
+                    <label for="fiche">Fiche</label>
+                    <input type="text" class="form-control" id="fiche" name="fiche" value="<%= offre.fiche %>">
+                </div>
+                <div class="form-group">
+                    <label for="descriptif">Descriptif</label>
+                    <textarea class="form-control" id="descriptif" name="descriptif" rows="3"><%= offre.descriptif %></textarea>
+                </div>
+                <input type="text" id="dateVal" name="dateVal" style="display: none;">
+                <input type="hidden" name="offreId" value="<%= offre.id_offre %>">
+                <input type="submit" class="btn btn-success" value="Mettre à jour l'offre">
+                <!-- Script pour remplir automatiquement le champ de date avec la date actuelle -->
+                <script>
+                    // Obtenir la date actuelle au format YYYY-MM-DD
+                    var today = new Date().toISOString().split('T')[0];
+            
+                    // Remplir automatiquement le champ de texte avec la date actuelle
+                    document.getElementById('dateVal').value = today;
+                </script>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

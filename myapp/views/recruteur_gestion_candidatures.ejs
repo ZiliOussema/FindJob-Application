@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title><%= title %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/MaterialDesign-Webfont/5.3.45/css/materialdesignicons.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="/stylesheets/recruteur_gestion_candidatures.css">
+</head>
+<body>
+  <% include navbar_recruteur %>
+
+  <section class="section">
+    <div class="container-fluid">
+      <div class="justify-content-center row">
+        <div class="col-lg-12">
+          <div class="organisation-list-widgets mb-4">
+            <form action="/recruteur/filtrer-candidature" method="POST">
+              <div class="g-2 row">
+                  <div class="col-lg-3">
+                      <div class="filler-job-form">
+                          <i class="uil uil-search"></i>
+                          <input id="prenom" name="prenom_utilisateur" placeholder="Prenom" type="search" class="form-control filler-job-input-box form-control" />
+                      </div>
+                  </div>
+                  <div class="col-lg-3">
+                    <div class="filler-job-form">
+                        <i class="uil uil-search"></i>
+                        <input id="nom" name="nom_utilisateur" placeholder="Nom" type="search" class="form-control filler-job-input-box form-control" />
+                    </div>
+                  </div>
+                  <div class="col-lg-3">
+                      <div class="filler-job-form">
+                          <i class="uil uil-filter"></i>
+                          <select class="form-select selectForm__inner" name="id_offre" id="filter_option">
+                              <option value="">Selectionner une offre</option>
+                              <% offres.forEach((offre) => { %>
+                              <option value="<%= offre.id_offre %>"><%= offre.indication %></option>
+                              <% }) %>
+                          </select>
+                      </div>
+                  </div>
+                  <div class="col-lg-2">
+                      <div class="filler-job-form">
+                          <i class="uil uil-filter"></i>
+                          <input class="form-select selectForm__inner" type="date" name="date_candidature" id="date">
+                      </div>
+                  </div>
+                  <div class="col-lg-1">
+                      <div>
+                          <button class="btn btn-primary" type="submit">
+                              <i class="uil uil-filter"></i> Filtrer
+                          </button>
+                      </div>
+                  </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="candidate-list">
+        <% candidatures.forEach((candidature) => { %> 
+          <div class="candidate-list-box card mt-4"> 
+            <div class="p-4 card-body">
+              <div class="d-flex justify-content-between">
+                <div class="d-flex align-items-center">
+                  <div class="candidate-list-content">
+                    <h5 class="fs-19 mb-0">
+                      <a class="primary-link" href="#"><%= candidature.prenom_utilisateur %> <%= candidature.nom_utilisateur %></a>
+                    </h5>
+                    <p class="text-muted mb-2">Nom de l'offre : <%= candidature.indication_offre %></p>
+                    <p class="text-muted mb-2">
+                      Contacts : <br>
+                      <i class="mdi mdi-phone"></i> Tél. : <%= candidature.telephone_utilisateur %><br>
+                      <i class="mdi mdi-mail"> Email : <%= candidature.adresse_mail_utilisateur %></i><br>
+                    </p>
+                    <ul class="list-inline mb-0 text-muted">
+                      <li class="list-inline-item">
+                        <i class="mdi mdi-domain"></i> Etat: <%= candidature.etat_offre %>
+                      </li>
+                      <li class="list-inline-item">
+                        <i class="mdi mdi-calendar"></i> Date : <%= candidature.date_candidature %>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="d-flex align-items-center">
+                    <button onclick="downloadDocuments('<%= candidature.id_candidature %>')" class="btn btn-primary btn-sm me-2">
+                      <i class="mdi mdi-download"></i> Documents
+                    </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        <% }) %> 
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function downloadDocuments(candidatureId) {
+      fetch(`/recruteur/download/${candidatureId}`)
+        .then(response => {
+          if (!response.ok) {
+            return response.json().then(error => { throw new Error(error.message); });
+          }
+          return response.blob();
+        })
+        .then(blob => {
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.style.display = 'none';
+          a.href = url;
+          a.download = `documents_candidature_${candidatureId}.zip`;
+          document.body.appendChild(a);
+          a.click();
+          window.URL.revokeObjectURL(url);
+        })
+        .catch(error => {
+          alert(error.message);
+        });
+    }
+  </script>
+
+</body>
+</html>

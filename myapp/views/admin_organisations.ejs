@@ -1,0 +1,176 @@
+<% include header_admin %>
+<body>      
+  <% include navbar_admin %>
+    <section class="section">
+        <div class="container-fluid">
+          <div class="justify-content-center row">
+            <div class="col-lg-12">
+              <div class="organisation-list-widgets mb-4">
+                <form action="/admin/filter-demandes-organisations" method="POST" class="form-inline">
+                  <div class="g-2 row">
+                    <div class="col-lg-3">
+                      <div class="filler-job-form">
+                        <i class="uil uil-search"></i>
+                        <input id="exampleFormControlInput1" placeholder="Nom Organisation" name="nom_organisation" type="search" class="form-control filler-job-input-box" />
+                      </div>
+                    </div>
+                    <div class="col-lg-3">
+                      <div class="filler-job-form">
+                        <i class="uil uil-filter"></i>
+                        <select class="form-select selectForm__inner" name="nom_recruteur" id="sectorSelect" aria-label="Secteur d'activité">
+                          <option value="">Recruteurs</option>
+                          <% for (let i = 0; i < recruteurs.length; i++) { %>
+                            <option value="<%= recruteurs[i].nom %>"><%= recruteurs[i].nom.toUpperCase() %> <%= recruteurs[i].prenom.toUpperCase() %></option>
+                          <% } %>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-lg-3">
+                      <div class="filler-job-form">
+                        <i class="uil uil-filter"></i>
+                        <select class="form-select selectForm__inner" name="type" >
+                          <option value="">Type organisation</option>
+                          <% for (let i = 0; i < demandes_organisations.length; i++) { %>
+                            <option value="<%= demandes_organisations[i].type %>"><%= demandes_organisations[i].type.toUpperCase() %></option>
+                          <% } %>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-lg-3 d-flex align-items-center">
+                      <button type="submit" class="btn btn-primary me-2">
+                          <i class="uil uil-filter"></i> Filter
+                      </button>
+                      <a class="btn btn-primary" href="/admin/demandesOrganisations">
+                          <i class="uil uil-filter-slash"></i> Réinitialiser
+                      </a>
+                  </div>
+                   
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+          <div class="candidate-list">
+             <% if (demandes_organisations.length == 0) { %>
+              <div class="alert alert-danger" role="alert">
+                Oops! Aucune organisation trouvée.
+              </div>
+            <% } %>
+            <% for (let i = 0; i < demandes_organisations.length; i++) { %>
+              <div class="candidate-list-box card mt-4">
+                <div class="p-4 card-body">
+                  <div class="d-flex justify-content-between">
+                    <div class="d-flex align-items-center">
+                      <div class="candidate-list-content">
+                        <h5 class="fs-19 mb-0">
+                          <a class="primary-link" href="#"><%= demandes_organisations[i].nom_organisation.toUpperCase()%></a>
+                        </h5>
+                        <p class="text-muted mb-2">SIREN: <%= demandes_organisations[i].siren %></p>
+                        <ul class="list-inline mb-0 text-muted">
+                          <li class="list-inline-item">
+                            <i class="mdi mdi-domain"></i> Type: <%= demandes_organisations[i].type.toUpperCase() %>
+                          </li>
+                          <li class="list-inline-item">
+                            <i class="mdi mdi-map-marker"></i> Siège Social:  <%= demandes_organisations[i].siege_sociale.toUpperCase() %>
+                          </li>
+                          <br>
+                          <li class="list-inline-item">
+                            <i class="mdi mdi-account"></i> Ajouté par: <%= demandes_organisations[i].nom_recruteur.toUpperCase() %> <%= demandes_organisations[i].prenom_recruteur.toUpperCase() %>
+                          </li>
+                          <li class="list-inline-item">
+                            <i class="mdi mdi-email"></i> <%= demandes_organisations[i].email_recruteur %>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                    <div class="d-flex align-items-center">
+                      <a href="#" class="btn btn-success btn-sm me-2" data-bs-toggle="modal" data-bs-target="#acceptModal" data-id="<%= demandes_organisations[i].id_demande %>">
+                        <i class="mdi mdi-check"></i> Accepter
+                      </a>
+                      <a href="#" class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#denyModal" data-id="<%= demandes_organisations[i].id_demande %>">
+                        <i class="mdi mdi-close"></i> Refuser
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            <% } %>
+          </div>
+      </div>
+    </section>
+
+    <!-- Accept Modal -->
+    <div class="modal fade" id="acceptModal" tabindex="-1" aria-labelledby="acceptModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="acceptModalLabel">Confirmer l'acceptation</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            Êtes-vous sûr de vouloir accepter cette organisation ?
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+            <a id="confirmAcceptButton" class="btn btn-success" href="#">Accepter</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Deny Modal -->
+    <div class="modal fade" id="denyModal" tabindex="-1" aria-labelledby="denyModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="denyModalLabel">Confirmer le refus</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            Êtes-vous sûr de vouloir refuser cette organisation ?
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+            <a id="confirmDenyButton" class="btn btn-danger" href="#">Refuser</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function() {
+          const acceptModal = document.getElementById('acceptModal');
+          const confirmAcceptButton = document.getElementById('confirmAcceptButton');
+          let organisationIdToAccept;
+
+          acceptModal.addEventListener('show.bs.modal', function(event) {
+              const button = event.relatedTarget;
+              organisationIdToAccept = button.getAttribute('data-id');
+              confirmAcceptButton.href = `/admin/accept-organisation/${organisationIdToAccept}`;
+          });
+
+          const denyModal = document.getElementById('denyModal');
+          const confirmDenyButton = document.getElementById('confirmDenyButton');
+          let organisationIdToDeny;
+
+          denyModal.addEventListener('show.bs.modal', function(event) {
+              const button = event.relatedTarget;
+              organisationIdToDeny = button.getAttribute('data-id');
+              confirmDenyButton.href = `/admin/deny-organisation/${organisationIdToDeny}`;
+          });
+
+          
+          if (alertMessage === 'accepted') {
+              alert('La demande d\'ajout d\'organisation a été acceptée avec succès');
+          } else if (alertMessage === 'denied') {
+              alert('La demande d\'ajout d\'organisation a été refusée avec succès');
+          } else if (alertMessage === 'error') {
+              alert('Une erreur s\'est produite');
+          }
+      });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="css/recruteur.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Candidat</title>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <a class="navbar-brand" href="candidat.html">FindJob</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link" href="#">Home<span class="sr-only">(current)</span></a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="./candidatures.html">Mes candidatures</a>
+            </li>
+            <li class="nav-item active">
+              <a class="nav-link disabled" href="./devenirRecruteur.html">Accès Recruteur</a>
+            </li>
+          </ul>
+          <ul class="navbar-nav ml-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="candidat_parametres.html">Paramètres</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="connexion.html">Déconnexion</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      
+      <div class="grid-container">
+
+        <div class="devenirRecruteur">
+          <h1>Devenir Recruteur</h1>
+          <div class="rejoindreOrga">
+            <h5>Rejoindre une organisation</h5>
+            <form action="#" method="post">
+              <label for="nomOrga">Nom de l'organisation :</label><br>
+              <input type="text" id="nomOrga" name="nomOrga" required><br>
+              <input type="submit" value="Envoyer la demande">
+            </form>
+          </div>
+          <div class="creerOrga">
+            <h5>Creer une organisation</h5>
+            <form action="#" method="post">
+              <label for="siren">Siren :</label><br>
+              <input type="text" id="siren" name="siren" required><br>
+              <label for="nomOrga">Nom de l'organisation :</label><br>
+              <input type="text" id="nomOrga" name="nomOrga" required><br>
+              <label for="typeOrga">Type d'organisation :</label><br>
+              <input type="text" id="typeOrga" name="typeOrga" required><br>
+              <label for="siegeSocial">Siège social :</label><br>
+              <input type="text" id="siegeSocial" name="siegeSocial" required><br>
+              <input type="submit" value="Créer l'organisation">
+            </form>
+          </div>
+        </div>
+  
+        <div class="dejaRecruteur">
+          <h1>Déjà Recruteur ?</h1>
+          <form action="#" method="post" id="myForm">
+            <label for="codeAcces">Code d'accès : </label>
+            <input type="password" id="codeAcces" name="codeAcces" required placeholder="Entrez votre code d'accès..."><br>
+            <input type="submit" value="Envoyer">
+          </form>
+        </div>
+
+        <script>
+          document.getElementById("myForm").addEventListener("submit", function(event) {
+            event.preventDefault(); // Empêche le formulaire d'être soumis normalement
+        
+            // Redirection vers la page HTML recruteur
+            window.location.href = "acces_recruteur.html";
+          });
+        </script>
+
+      </div>
+
+
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="sha512-wSy0aK1nApMW0VHv8yWb2i6tJfno0MQkWFhnu92bhL9nxAWNPn5GjxA8MwF2o5H">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/MaterialDesign-Webfont/5.3.45/css/materialdesignicons.css" integrity="sha256-NAxhqDvtY0l4xn+YVa6WjAcmd94NNfttjNsDmNatFVc=" crossorigin="anonymous" />
+  <link rel="stylesheet" href="css/admin.css">
+  <title>FindJob Admin</title>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <a class="navbar-brand" href="./admin_utilisateurs.html">FindJob Admin</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav">
+            
+            <li class="nav-item">
+              <a class="nav-link" href="./admin_utilisateurs.html">Utilisateurs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="./admin_recruteurs.html"> Ajout Recruteurs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="./admin_gestion_organisations.html"> Gérer Organisations</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="./admin_organisations.html">  Ajout organisations</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="./admin_gestion_offres.html"> Gérer Offres</a>
+            </li>
+         
+          </ul>
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="candidat_parametres.html">Paramètres</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="connexion.html">Déconnexion</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+      
+      <section class="section">
+        <div class="container-fluid">
+          <div class="justify-content-center row">
+            <div class="col-lg-12">
+              <div class="organisation-list-widgets mb-4">
+                <form action="#" class>
+                  <div class="g-2 row">
+                    <div class="col-lg-3">
+                      <div class="filler-job-form">
+                        <i class="uil uil-search"></i>
+                        <input id="searchOrganisation" placeholder="Rechercher Organisation" type="search" class="form-control filler-job-input-box form-control" />
+                      </div>
+                    </div>
+                    <div class="col-lg-3">
+                      <div class="filler-job-form">
+                        <i class="uil uil-filter"></i>
+                        <select class="form-select selectForm__inner" name="sector" id="sectorSelect" aria-label="Secteur d'activité">
+                          <option value="tech">Technologie</option>
+                          <option value="finance">Finance</option>
+                          <option value="education">Éducation</option>
+                          <option value="healthcare">Santé</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-lg-3">
+                      <div>
+                        <button class="btn btn-primary" type="submit">
+                          <i class="uil uil-filter"></i> Filtrer
+                        </button>
+                      </div>
+                    </div>
+                   
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+          <div class="candidate-list">
+              <!-- Organisation 1 : Tech Innovations SARL -->
+              <div class="candidate-list-box card mt-4">
+                <div class="p-4 card-body">
+                  <div class="d-flex justify-content-between">
+                    <div class="d-flex align-items-center">
+                      <!-- img -->
+                      <div class="candidate-list-content">
+                        <h5 class="fs-19 mb-0">
+                          <a class="primary-link" href="#">Tech Innovations SARL</a>
+                        </h5>
+                        <p class="text-muted mb-2">SIREN: 123456789</p>
+                        <ul class="list-inline mb-0 text-muted">
+                          <li class="list-inline-item">
+                            <i class="mdi mdi-domain"></i> Type: SARL
+                          </li>
+                          <li class="list-inline-item">
+                            <i class="mdi mdi-map-marker"></i> Siège Social: 123 Rue de l'Innovation, Paris
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                    <div class="d-flex align-items-center">
+                      <a href="#" class="btn btn-success btn-sm me-2">
+                        <i class="mdi mdi-check"></i> Accepter
+                      </a>
+                      <a href="#" class="btn btn-danger btn-sm">
+                        <i class="mdi mdi-close"></i> Refuser
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="candidate-list-box card mt-4">
+                  <div class="p-4 card-body">
+                    <div class="d-flex justify-content-between">
+                      <div class="d-flex align-items-center">
+                        <!-- img -->
+                        <div class="candidate-list-content">
+                          <h5 class="fs-19 mb-0">
+                            <a class="primary-link" href="#">Tech Innovations SARL</a>
+                          </h5>
+                          <p class="text-muted mb-2">SIREN: 123456789</p>
+                          <ul class="list-inline mb-0 text-muted">
+                            <li class="list-inline-item">
+                              <i class="mdi mdi-domain"></i> Type: SARL
+                            </li>
+                            <li class="list-inline-item">
+                              <i class="mdi mdi-map-marker"></i> Siège Social: 123 Rue de l'Innovation, Paris
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                      <div class="d-flex align-items-center">
+                        <a href="#" class="btn btn-success btn-sm me-2">
+                          <i class="mdi mdi-check"></i> Accepter
+                        </a>
+                        <a href="#" class="btn btn-danger btn-sm">
+                          <i class="mdi mdi-close"></i> Refuser
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="candidate-list-box card mt-4">
+                  <div class="p-4 card-body">
+                    <div class="d-flex justify-content-between">
+                      <div class="d-flex align-items-center">
+                        <!-- img -->
+                        <div class="candidate-list-content">
+                          <h5 class="fs-19 mb-0">
+                            <a class="primary-link" href="#">Tech Innovations SARL</a>
+                          </h5>
+                          <p class="text-muted mb-2">SIREN: 123456789</p>
+                          <ul class="list-inline mb-0 text-muted">
+                            <li class="list-inline-item">
+                              <i class="mdi mdi-domain"></i> Type: SARL
+                            </li>
+                            <li class="list-inline-item">
+                              <i class="mdi mdi-map-marker"></i> Siège Social: 123 Rue de l'Innovation, Paris
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                      <div class="d-flex align-items-center">
+                        <a href="#" class="btn btn-success btn-sm me-2">
+                          <i class="mdi mdi-check"></i> Accepter
+                        </a>
+                        <a href="#" class="btn btn-danger btn-sm">
+                          <i class="mdi mdi-close"></i> Refuser
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+            </div>
+        </div>
+      </section>
+      </body>
+      </html>

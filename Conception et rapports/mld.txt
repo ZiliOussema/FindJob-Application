@@ -1,0 +1,23 @@
+Utilisateur(#id_utilisateur: int, adresseMail: str, nom: str, prenom: str, telephone: str, date_creation: timestamp, statut: enum('candidat', 'recruteur', 'administrateur'), pwd: str, actif: boolean) avec adresseMail UNIQUE, nom, prenom, telephone, statut, pwd NOT NULL, statut DEFAULT 'candidat', actif NOT NULL DEFAULT TRUE
+
+Administrateur(#id_admin => Utilisateur)
+
+Organisation(#id_organisation: int, siren: str, nom: str, type: str, siege_sociale: str, ajout => Administrateur) avec siren UNIQUE, nom, type, siege_sociale NOT NULL, type dans {'association', 'eurl', 'sarl', 'sasu', 'autre'}
+
+Recruteur(#id_recruteur => Utilisateur, valide => Administrateur, organisation => Organisation)
+
+Metier(#id_metier: int, intitule: str) avec intitule NOT NULL
+
+FicheDePoste(#id_fiche: int, intitule: str, statut: str, responsable: str, lieu: str, rythme_heure: int, rythme_teletravail: boolean, organisation => Organisation, id_recruteur => Recruteur, metier => Metier) avec intitule, responsable, lieu, rythme_heure, rythme_teletravail NOT NULL, statut dans {'cadre', 'etam', 'autre'}
+
+OffreEmploi(#id_offre: int, etat: str, date_validation: date, indication: str, nb_piece: int, fiche => FicheDePoste, descriptif: text) avec etat, date_validation, indication, nb_piece, fiche, descriptif NOT NULL, etat dans {'non publiee', 'publiee', 'expiree'}, date_validation DEFAULT CURRENT_DATE
+
+Candidature(#id_candidature: int, date_candidature: date, id_utilisateur => Utilisateur, id_offre => OffreEmploi) avec date_candidature NOT NULL DEFAULT CURRENT_DATE
+
+Piece(#id_piece: int, fichier: blob) avec fichier NOT NULL
+
+Dossier(#candidature => Candidature, #piece => Piece)
+
+DemandeOrganisation(#id_demande: int, nom: str, type: str, siege_sociale: str, siren: str, recruteur => Recruteur) avec nom, type, siege_sociale, siren NOT NULL, type dans {'association', 'eurl', 'sarl', 'sasu', 'autre'}
+
+DemandeRecruteur(#id_demande: int, id_organisation => Organisation, id_utilisateur => Utilisateur)

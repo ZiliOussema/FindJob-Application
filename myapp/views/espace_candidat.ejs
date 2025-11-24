@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="/stylesheets/candidat.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <title><%= title %></title>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.min.js"></script>
+</head>
+<body>
+  <% if (statut === "candidat") { %>
+    <% include navbar_candidat %>
+  <% } else { %>
+    <% include navbar_recruteur %>
+  <% } %>
+
+  <% if (success_msg) { %>
+    <div class="alert alert-success">
+      <%= success_msg %>
+    </div>
+  <% } %>
+
+  <h1>Offres d'Emploi</h1>
+
+  <form id="filterForm" action="/candidat/filter-offre" method="POST">
+    <div class="search-bar">
+        <input type="text" name="search" placeholder="Rechercher...">
+    </div>
+    <div class="filter-menu">
+        <div class="options-wrapper">
+            <div class="row gx-2 w-100">
+                <div class="col">
+                    <select name="ville" class="form-select">
+                        <option value="">Ville</option>
+                        <% villes.forEach((ville) => { %> 
+                        <option value="<%= ville.lieu %>"><%= ville.lieu %></option>
+                        <% }) %> 
+                    </select>
+                </div>
+                <div class="col">
+                    <select name="teletravail" class="form-select">
+                        <option value="">Télétravail</option>
+                        <option value="1">Oui</option>
+                        <option value="0">Non</option>
+                    </select>
+                </div>
+                <div class="col">
+                    <select name="metier" class="form-select">
+                        <option value="">Métier</option>
+                        <% metiers.forEach((metier) => { %> 
+                        <option value="<%= metier.intitule %>"><%= metier.intitule %></option>
+                        <% }) %> 
+                    </select>
+                </div>
+                <div class="col">
+                    <select name="organisation" class="form-select">
+                        <option value="">Organisation</option>
+                        <% organisations.forEach((organisation) => { %> 
+                        <option value="<%= organisation.nom %>"><%= organisation.nom %></option>
+                        <% }) %> 
+                    </select>
+                </div>
+                <div class="col-2">
+                    <button id="filter-button" class="btn btn-primary w-100">Filtrer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+  </form>
+
+  
+  
+
+  <div class="offresEmploi">
+    <% offres.forEach((offre) => { %> 
+    <div class="offreEmploi"> 
+      <div class="candidature_description">
+        <h3><%= offre.indication %></h3>
+        <p><%= offre.descriptif %></p>
+        <p>Date de publication : <%= offre.date_validation %></p>
+        <div class="boutons-container">
+          <button type="button" class="btn btn-primary candidater-btn" data-bs-toggle="modal" data-bs-target="#uploadModal" data-id-offre="<%= offre.id_offre %>" data-nb-piece="<%= offre.nb_piece %>">Candidater</button>
+          <form action="/candidat/fiche_de_poste" method="POST">
+            <input type="hidden" name="id_offre" value="<%= offre.id_offre %>">
+            <button type="submit" class="btn btn-secondary">Fiche de poste</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <% }) %>
+  </div>
+
+ <!-- Modal upload-->
+ <div class="modal fade" id="uploadModal" tabindex="-1" aria-labelledby="uploadModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="uploadModalLabel">Upload your documents</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="uploadForm" action="/candidat/espace_candidat/candidater" method="POST" enctype="multipart/form-data">
+          <input type="hidden" name="id_offre" id="id_offre">
+          <div id="uploadFieldsContainer"></div>
+          <button type="submit" class="btn btn-primary">Upload</button>
+        </form>
+      </div>
+    </div>
+  </div>
+ </div>
+  
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var uploadModal = document.getElementById('uploadModal');
+    uploadModal.addEventListener('show.bs.modal', function(event) {
+      var button = event.relatedTarget;
+      var id_offre = button.getAttribute('data-id-offre');
+      var nbPiece = button.getAttribute('data-nb-piece');
+      var modalTitle = uploadModal.querySelector('.modal-title');
+      var idOffreInput = uploadModal.querySelector('#id_offre');
+      var uploadFieldsContainer = uploadModal.querySelector('#uploadFieldsContainer');
+
+      modalTitle.textContent = 'Upload your documents';
+      idOffreInput.value = id_offre;
+
+      // Clear any existing fields
+      uploadFieldsContainer.innerHTML = '';
+
+      // Generate the required number of upload fields
+      for (let i = 0; i < nbPiece; i++) {
+        let div = document.createElement('div');
+        div.className = 'mb-3';
+        div.innerHTML = `
+          <label for="piece_${i}" class="form-label">Document ${i + 1}</label>
+          <input type="file" name="pieces" id="piece_${i}" class="form-control" required>
+        `;
+        uploadFieldsContainer.appendChild(div);
+      }
+    });
+
+    // Validate the form before submission
+    var uploadForm = document.getElementById('uploadForm');
+    uploadForm.addEventListener('submit', function(event) {
+      var fileInputs = uploadForm.querySelectorAll('input[type="file"]');
+      var fileNames = new Set();
+      var hasDuplicate = false;
+
+      fileInputs.forEach(function(input) {
+        if (fileNames.has(input.files[0].name)) {
+          hasDuplicate = true;
+        } else {
+          fileNames.add(input.files[0].name);
+        }
+      });
+
+      if (hasDuplicate) {
+        event.preventDefault();
+        alert('Verifier que les documents sont différents');
+      }
+    });
+  });
+  </script>
+</body>
+</html>

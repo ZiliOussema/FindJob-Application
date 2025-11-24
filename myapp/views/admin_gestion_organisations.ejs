@@ -1,0 +1,312 @@
+<% include header_admin %>
+
+<body>
+  <% include navbar_admin %>
+  <section class="section">
+    <div class="container-fluid">
+      <div class="justify-content-center row">
+        <div class="col-lg-12">
+          <div class="organisation-list-widgets mb-4">
+            <form action="/admin/filter-organisations" method="POST" class="form-inline">
+              <div class="g-2 row">
+                <div class="col-lg-3">
+                  <div class="filler-job-form">
+                    <i class="uil uil-search"></i>
+                    <input id="searchOrganisation" name="nom" placeholder="Nom organisation" type="search" class="form-control filler-job-input-box form-control" />
+                  </div>
+                </div>
+                <div class="col-lg-3">
+                  <div class="filler-job-form">
+                    <i class="uil uil-filter"></i>
+                    <select class="form-select selectForm__inner" name="type">
+                      <option value="" selected disabled="disabled">Type</option>
+                      <option value="eurl">EURL</option>
+                      <option value="sarl">SARL</option>
+                      <option value="association">Association</option>
+                      <option value="sasu">SASU</option>
+                      <option value="autre">Autre</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="col-lg-3">
+                  <div class="filler-job-form">
+                    <i class="uil uil-filter"></i>
+                    <select class="form-select selectForm__inner" name="recruteur" aria-label="Statut">
+                      <option value="" selected disabled>Recruteur</option>
+                      <%
+                      const uniqueRecruteurs = new Set();
+                      const distinctRecruteurs = [];
+                    
+                     
+                      recruteurs.forEach(recruteur => {
+                        if (!uniqueRecruteurs.has(recruteur.id_recruteur)) {
+                          uniqueRecruteurs.add(recruteur.id_recruteur);
+                          distinctRecruteurs.push(recruteur);
+                        }
+                      });
+                    %>
+                    
+                    <% for (let i = 0; i < distinctRecruteurs.length; i++) { %>
+                      <option value="<%= distinctRecruteurs[i].id_recruteur %>">
+                        <%= distinctRecruteurs[i].prenom_recruteur %> <%= distinctRecruteurs[i].nom_recruteur %>
+                      </option>
+                    <% } %>
+                    </select>
+                  </div>
+                </div>
+                <div class="col-lg-3">
+                  <div>
+                    <button class="btn btn-primary" type="submit">
+                      <i class="uil uil-filter"></i> Filtrer
+                    </button>
+                  </div>
+                </div>
+                <div class="col-lg-3">
+                  <div>
+                    <a class="btn btn-primary" href="/admin/organisations">
+                      <i class="uil uil-plus"></i> Réinisialiser
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="align-items-center row">
+            <div class="col-lg-8">
+              
+            </div>
+            <div class="col-lg-4">
+              <div class="candidate-list-widgets">
+                <div class="row">
+               
+                    <div class="col-lg-5">
+                    </div>                                       
+
+                    <div class="col-lg-7">
+                      <a class="btn btn-primary" href="#" data-bs-toggle="modal" data-bs-target="#addOrganisationModal">
+                        <i class="uil uil-filter"></i> Ajouter
+                      </a>
+                    </div>
+                  </div>
+               </div>
+              </div>
+            </div>
+        </div>
+      <div class="candidate-list">
+        <% if (organisations.length === 0) { %>
+          <div class="alert alert-danger" role="alert">
+            Oops! Aucune organisation trouvée.
+          </div>
+        <% } %>
+  
+        <% for (let i = 0; i < organisations.length; i++) { %>
+          <div class="candidate-list-box card mt-4">
+            <div class="p-4 card-body">
+              <div class="d-flex justify-content-between">
+                <div class="d-flex align-items-center">
+                  <div class="candidate-list-content">
+                    <h5 class="fs-19 mb-0">
+                      <a class="primary-link" href="#"><%= organisations[i].nom.toUpperCase()  %></a>
+                    </h5>
+                    <p class="text-muted mb-2">SIREN: <%= organisations[i].siren %></p>
+                    <ul class="list-inline mb-0 text-muted">
+                      <li class="list-inline-item">
+                        <i class="mdi mdi-domain"></i> Type: <%= organisations[i].type %>
+                      </li>
+                      <li class="list-inline-item">
+                        <i class="mdi mdi-map-marker"></i> Siège Social: <%= organisations[i].siege_sociale.toUpperCase() %>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="d-flex align-items-center">
+                  <a href="#" class="btn btn-primary btn-sm me-2" data-bs-toggle="modal" data-bs-target="#editOrganisationModal" data-id="<%= organisations[i].id_organisation %>" data-nom="<%= organisations[i].nom %>" data-type="<%= organisations[i].type %>" data-siren="<%= organisations[i].siren %>" data-siege="<%= organisations[i].siege_sociale %>">
+                    <i class="mdi mdi-pencil"></i> Modifier
+                  </a>
+                  <a href="#" class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteConfirmationModal" data-id="<%= organisations[i].id_organisation %>">
+                    <i class="mdi mdi-trash-can"></i> Supprimer
+                  </a>  
+                
+                </div>
+              </div>
+            </div>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </section>
+  
+
+<!-- ADD MODAL -->
+
+<div class="modal fade" id="addOrganisationModal" tabindex="-1" aria-labelledby="addOrganisationModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+      <div class="modal-content">
+          <div class="modal-header">
+              <h5 class="modal-title" id="addOrganisationModalLabel">Ajouter Organisation</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+              <form id="addOrganisationForm" action="/admin/add-organisation" method="POST">
+                  <div class="mb-3">
+                      <label for="organisationName" class="form-label">Nom de l'organisation</label>
+                      <input type="text" class="form-control" id="organisationName" name="nom" required>
+                  </div>
+                  <div class="mb-3">
+                      <label for="organisationType" class="form-label">Type</label>
+                      <select class="form-select" id="organisationType" name="type" required>
+                          <option value="" selected disabled>Choisir le type</option>
+                          <option value="eurl">EURL</option>
+                          <option value="sarl">SARL</option>
+                          <option value="association">Association</option>
+                          <option value="sasu">SASU</option>
+                          <option value="autre">Autre</option>
+                      </select>
+                  </div>
+                  <div class="mb-3">
+                      <label for="organisationSiren" class="form-label">SIREN</label>
+                      <input type="text" class="form-control" id="organisationSiren" name="siren" required>
+                  </div>
+                  <div class="mb-3">
+                      <label for="organisationSiege" class="form-label">Siège Social</label>
+                      <input type="text" class="form-control" id="organisationSiege" name="siege_sociale" required>
+                  </div>
+                  <div class="modal-footer">
+                      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                      <button type="submit" class="btn btn-primary" name="ajout" value="ajouter">Ajouter</button>
+                  </div>
+              </form>
+          </div>
+      </div>
+  </div>
+</div>
+
+<!-- DELETE CONFIRMATION MODAL -->
+<div class="modal fade" id="deleteConfirmationModal" tabindex="-1" aria-labelledby="deleteConfirmationModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+      <div class="modal-content">
+          <div class="modal-header">
+              <h5 class="modal-title" id="deleteConfirmationModalLabel">Confirmation de suppression</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+              Êtes-vous sûr de vouloir supprimer cette organisation ?
+          </div>
+          <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+              <a id="confirmDeleteButton" class="btn btn-danger" href="#">Supprimer</a>
+          </div>
+      </div>
+  </div>
+</div>
+
+
+<!-- EDIT MODAL -->
+<div class="modal fade" id="editOrganisationModal" tabindex="-1" aria-labelledby="editOrganisationModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="editOrganisationModalLabel">Modifier Organisation</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="editOrganisationForm" action="/admin/update-organisation" method="POST">
+          <input type="hidden" id="editOrganisationId" name="organisationId">
+          <div class="mb-3">
+            <label for="editOrganisationName" class="form-label">Nom de l'organisation</label>
+            <input type="text" class="form-control" id="editOrganisationName" name="nom" required>
+          </div>
+          <div class="mb-3">
+            <label for="editOrganisationType" class="form-label">Type</label>
+            <select class="form-select" id="editOrganisationType" name="type" required>
+              <option value="" selected disabled>Choisir le type</option>
+              <option value="eurl">EURL</option>
+              <option value="sarl">SARL</option>
+              <option value="association">Association</option>
+              <option value="sasu">SASU</option>
+              <option value="autre">Autre</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="editOrganisationSiren" class="form-label">SIREN</label>
+            <input type="text" class="form-control" id="editOrganisationSiren" name="siren" readonly required>
+          </div>
+          <div class="mb-3">
+            <label for="editOrganisationSiege" class="form-label">Siège Social</label>
+            <input type="text" class="form-control" id="editOrganisationSiege" name="siege_sociale" required>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+            <button type="submit" class="btn btn-primary">Modifier</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+</body>
+</html>
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+      const deleteConfirmationModal = document.getElementById('deleteConfirmationModal');
+      const confirmDeleteButton = document.getElementById('confirmDeleteButton');
+      const editOrganisationModal = document.getElementById('editOrganisationModal');
+
+      deleteConfirmationModal.addEventListener('show.bs.modal', function(event) {
+          const button = event.relatedTarget;
+          const organisationIdToDelete = button.getAttribute('data-id');
+          confirmDeleteButton.href = `/admin/delete-organisation/${organisationIdToDelete}`;
+      });
+
+      editOrganisationModal.addEventListener('show.bs.modal', function(event) {
+          const button = event.relatedTarget;
+          const organisationId = button.getAttribute('data-id');
+          const organisationNom = button.getAttribute('data-nom');
+          const organisationType = button.getAttribute('data-type');
+          const organisationSiren = button.getAttribute('data-siren');
+          const organisationSiege = button.getAttribute('data-siege');
+
+          const editForm = document.getElementById('editOrganisationForm');
+          editForm.action = `/admin/update-organisation`;
+
+          document.getElementById('editOrganisationId').value = organisationId;
+          document.getElementById('editOrganisationName').value = organisationNom;
+          document.getElementById('editOrganisationType').value = organisationType;
+          document.getElementById('editOrganisationSiren').value = organisationSiren;
+          document.getElementById('editOrganisationSiege').value = organisationSiege;
+      });
+  });
+</script>
+
+
+
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+      const alertMessage = "<%= alertMessage %>";
+      if (alertMessage === 'success') {
+          alert('L\'organisation a été créée avec succès');
+      } else if (alertMessage === 'duplicate') {
+          alert('Une organisation avec ce SIREN existe déjà');
+      } else if (alertMessage === 'error') {
+          alert('Une erreur s\'est produite');
+      }
+      else if (alertMessage === 'deleted') {
+        alert('L\'organisation a été supprimée avec succès');
+      } 
+      else if (alertMessage === 'updated') {
+        alert('L\'organisation a été modifiée avec succès');
+      }
+  });
+</script>
+
+
+
+

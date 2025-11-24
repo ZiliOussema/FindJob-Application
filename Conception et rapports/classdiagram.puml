@@ -1,0 +1,111 @@
+@startuml
+skinparam linetype ortho
+skinparam shadowing false
+
+class Utilisateur {
+    #id_utilisateur: int
+    adresseMail: str
+    nom: str
+    prenom: str
+    telephone: str
+    date_creation: date
+    statut: boolean
+    actif: boolean
+    pwd : str
+}
+
+class Administrateur {
+    #id_admin
+}
+
+class Recruteur {
+    #id_recruteur
+}
+
+
+Utilisateur <|-- Administrateur
+Utilisateur <|-- Recruteur
+
+class Organisation {
+    #id_organisation: int
+    siren: str
+    nom: str
+    type: str
+    siege_sociale: str
+}
+
+class Metier {
+    #id_metier: int
+    intitule: str
+}
+
+class FicheDePoste {
+    #id_fiche: int
+    intitule: str
+    statut: str
+    responsable: str
+    lieu: str
+    rythme_heure: int
+    rythme_teletravail: boolean
+}
+
+enum OffreEmploiEtat {
+    non_publiee
+    publiee
+    expiree
+}
+
+class OffreEmploi {
+    #id_offre: int
+    etat: OffreEmploiEtat
+    date_validation: date
+    indication: str
+    nb_piece: int
+    descriptif : text
+}
+
+
+class Candidature {
+    #id_candidature: int
+    date_candidature: date
+}
+
+class Piece {
+    #id_piece: int
+    fichier: blob
+}
+
+class Dossier {
+    #id_dossier: int
+}
+
+class DemandeOrganisation {
+    #id_demande: int
+    nom : str
+    type : str
+    siren : str
+    siege_sociale : str
+}
+
+class DemandeRecruteur {
+    #id_demande: int
+}
+
+
+Administrateur  "1" --  "0..*" Recruteur : valide
+Administrateur "1" -- "0..*" Organisation : ajout
+Recruteur "0..*" -- "0..1" Organisation : appartient
+
+FicheDePoste "0..*" -- "1" Metier : metier
+FicheDePoste "1" -- "0..*" OffreEmploi : rattachée
+FicheDePoste "0..*" -- "1" Organisation : appartient
+FicheDePoste "0..*" -- "1" Recruteur : ajoute
+DemandeOrganisation "0..*" -- "1" Recruteur : demande
+DemandeRecruteur "0..*" -- "1" Recruteur : demande
+DemandeRecruteur "0..*" -- "1" Organisation : liée
+
+
+(Utilisateur, OffreEmploi) .. Candidature
+(Candidature, Piece) .. Dossier
+
+@enduml

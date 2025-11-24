@@ -1,0 +1,98 @@
+    @startuml
+    left to right direction
+    skinparam packageStyle rectangle
+
+
+
+    actor Utilisateur as Utilisateur
+    actor Administrateur as Admin
+    actor Recruteur as Recruteur
+    actor Candidat as Candidat
+
+    rectangle "Plateforme de recrutement" as Traitement {
+    usecase "Se connecter" as Se_connecter
+    usecase "S'inscrire" as S_inscrire
+    usecase "verifier la validité du mot de passe" as Verifier
+    usecase "Consulter les offres" as Consulter_offres
+    usecase "Candidater à une offre" as Candidater
+    usecase "Consulter liste candidatures" as Consulter_candidatures
+    usecase "Selectionner une candidature" as Selectionner_candidature
+    usecase "Completer une candidature" as Completer_candidature
+    usecase "Annuler une candidature" as Annuler_candidature
+    usecase "Gérer ses candidatures" as Gerer_candidatures
+
+    usecase "Gérer utilisateurs" as Gerer_utilisateurs
+
+    usecase "Gérer recruteurs" as Gerer_recruteurs
+    usecase "Consulter comptes utilisateurs" as Consulter_comptes
+    usecase "Modifier compte" as Modifier_compte
+    usecase "Ajouter compte" as Ajouter_compte
+    usecase "Desactiver compte" as Supprimer_compte
+    usecase "Activer compte" as Activer_compte
+    usecase "Attribuer rôle Administrateur" as Attribuer_role
+    usecase "Consulter demandes joindre en tant que recruteur" as Consulter_demandes
+    usecase "Accepter demande" as Accepter_demande
+    usecase "Refuser demande" as Refuser_demande
+    usecase "Consulter demandes ajout organisaton" as Consulter_demandes_ajout_organisation
+    usecase "Accepter demande" as Accepter_demande_enregistrement
+    usecase "Refuser demande" as Refuser_demande_enregistrement
+
+
+
+
+
+    usecase "Gérer offres" as Gerer_offres
+    usecase "Consulter offres" as Consulter_offres_admin
+    usecase "Ajouter offre" as Ajouter_offre
+    usecase "Modifier offre" as Modifier_offre
+    usecase "Supprimer offre" as Supprimer_offre
+    usecase "Ajouter organisation" as Ajouter_organisation
+
+    usecase "Gérer candidatures" as Gerer_candidatures_recruteur
+    usecase "Consulter candidatures" as Consulter_candidatures_recruteur
+    usecase "Selectionner candidature" as Selectionner_candidature_recruteur
+    usecase "Telecharger dossier candidature" as Telecharger_dossier_candidature
+
+    }
+
+    Utilisateur --> Se_connecter
+    Utilisateur --> S_inscrire
+    Se_connecter -[dashed]->S_inscrire : <<extends>>
+    S_inscrire -[dashed]-> Verifier : <<includes>>
+    Candidat --> Consulter_offres
+    Consulter_offres -[dashed]-> Candidater : <<extends>>
+    Candidat --> Gerer_candidatures
+    Gerer_candidatures -[dashed]-> Consulter_candidatures : <<extends>>
+    Consulter_candidatures -[dashed]-> Selectionner_candidature : <<extends>>
+    Consulter_candidatures -[dashed]-> Completer_candidature : <<extends>>
+    Consulter_candidatures -[dashed]-> Annuler_candidature : <<extends>>
+
+    Admin --> Gerer_utilisateurs
+    Gerer_utilisateurs -[dashed]-> Consulter_comptes : <<extends>>
+    Gerer_utilisateurs -[dashed]-> Modifier_compte : <<extends>>
+    Gerer_utilisateurs -[dashed]-> Supprimer_compte : <<extends>>
+    Gerer_utilisateurs -[dashed]-> Attribuer_role : <<extends>>
+    Gerer_utilisateurs -[dashed]-> Ajouter_compte : <<extends>>
+    Gerer_utilisateurs -[dashed]-> Activer_compte : <<extends>>
+
+    Admin --> Gerer_recruteurs
+    Gerer_recruteurs -[dashed]-> Consulter_demandes : <<extends>>
+    Consulter_demandes -[dashed]-> Accepter_demande : <<extends>>   
+    Consulter_demandes -[dashed]-> Refuser_demande : <<extends>>
+
+    Admin --> Consulter_demandes_ajout_organisation
+    Consulter_demandes_ajout_organisation -[dashed]-> Accepter_demande_enregistrement : <<extends>>
+    Consulter_demandes_ajout_organisation -[dashed]-> Refuser_demande_enregistrement : <<extends>>
+
+    Recruteur --> Gerer_offres
+    Gerer_offres -[dashed]-> Consulter_offres_admin : <<extends>>
+    Gerer_offres -[dashed]-> Ajouter_offre : <<extends>>
+    Gerer_offres -[dashed]-> Modifier_offre : <<extends>>
+    Gerer_offres -[dashed]-> Supprimer_offre : <<extends>>
+    Recruteur --> Ajouter_organisation
+    Ajouter_organisation -[dashed]-> Consulter_demandes_ajout_organisation : <<includes>>
+    Recruteur --> Gerer_candidatures_recruteur
+    Gerer_candidatures_recruteur -[dashed]-> Consulter_candidatures_recruteur : <<extends>>
+    Consulter_candidatures_recruteur -[dashed]-> Selectionner_candidature_recruteur : <<extends>>
+    Consulter_candidatures_recruteur -[dashed]-> Telecharger_dossier_candidature : <<extends>>
+    @enduml

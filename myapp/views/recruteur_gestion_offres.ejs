@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title><%= title %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/MaterialDesign-Webfont/5.3.45/css/materialdesignicons.css" crossorigin="anonymous" />
+  <link rel="stylesheet" href="/stylesheets/recruteur_gestion_offres.css">
+</head>
+<body>
+  <% include navbar_recruteur %>
+  <section class="section">
+    <div class="container-fluid">
+      <div class="justify-content-center row">
+        <div class="col-lg-12">
+          <div class="nouvelle_offre">
+            <a class="btn btn-primary" href="/recruteur/recruteur_ajouter_offre">
+              Ajouter une offre
+            </a>
+            <a class="btn btn-primary" href="/recruteur/recruteur_creer_fiche_de_poste">
+              Ajouter une fiche de poste
+            </a>
+          </div>
+          <div class="organisation-list-widgets mb-4">
+            <form action="/recruteur/filtrer-offre" method="POST">
+              <div class="g-2 row">
+                <div class="col-lg-12">
+                  <div class="filler-job-form">
+                    <i class="uil uil-search"></i>
+                    <input id="searchOrganisation" name="indication" placeholder="Rechercher Offre" type="search" class="form-control filler-job-input-box form-control" />
+                  </div>
+                </div>
+                <div class="col-lg-4">
+                  <div class="filler-job-form">
+                      <i class="uil uil-filter"></i>
+                      <select class="form-select selectForm__inner" name="ville" id="ville" aria-label="ville">
+                        <option value="">Ville</option>
+                        <% if (villes && villes.length > 0) { %>
+                            <% villes.forEach(ville => { %>
+                                <option value="<%= ville.lieu %>"><%= ville.lieu %></option>
+                            <% }) %>
+                        <% } else { %>
+                            <option value="">Aucune ville trouvée</option>
+                        <% } %>
+                      </select>
+                  </div>
+              </div>
+              <div class="col-lg-4">
+                  <div class="filler-job-form">
+                      <i class="uil uil-filter"></i>
+                      <select class="form-select selectForm__inner" name="teletravail" id="teletravail" aria-label="teletravail">
+                          <option value="">Télétravail</option>
+                          <option value="1">Oui</option>
+                          <option value="0">Non</option>
+                      </select>
+                  </div>
+              </div>
+              <div class="col-lg-4">
+                  <div class="filler-job-form">
+                      <i class="uil uil-filter"></i>
+                      <select class="form-select selectForm__inner" name="metier" id="metier" aria-label="metier">
+                        <option value="">Metier</option>
+                        <% if (metiers && metiers.length > 0) { %>
+                            <% metiers.forEach(metier => { %>
+                                <option value="<%= metier.intitule %>"><%= metier.intitule %></option>
+                            <% }) %>
+                        <% } else { %>
+                            <option value="">Aucune ville trouvée</option>
+                        <% } %>
+                      </select>
+                  </div>
+              </div>
+              
+                <div class="col-lg-3">
+                  <div>
+                    <button class="btn btn-primary" type="submit">
+                      <i class="uil uil-filter"></i> Filtrer
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="candidate-list">
+        <% offres.forEach((offre) => { %> 
+          <div class="candidate-list-box card mt-4">
+            <div class="p-4 card-body">
+              <div class="d-flex justify-content-between">
+                <div class="d-flex align-items-center">
+                  <div class="candidate-list-content">
+                    <h5 class="fs-19 mb-0">
+                      <a class="primary-link" href="#"><%= offre.indication %></a>
+                    </h5>
+                    <p class="text-muted mb-2 wrap-text">
+                      <%= offre.descriptif %>
+                    </p>
+                    <ul class="list-inline mb-0 text-muted">
+                      <li class="list-inline-item">
+                        <i class="mdi mdi-domain"></i> Etat: <%= offre.etat %>
+                      </li>
+                      <li class="list-inline-item">
+                        <i class="mdi mdi-calendar"></i> <%= offre.date_validation %>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="d-flex align-items-center">
+                  <form action="/recruteur/fiche-de-poste" method="POST">
+                    <input type="hidden" name="offreId" value="<%= offre.id_offre %>">
+                    <button type="submit" class="btn btn-success btn-sm me-2">
+                      <i class="mdi mdi-eye"></i> Fiche
+                    </button>
+                  </form>
+                  <form action="/recruteur/modifier_offre" method="POST" class="me-2">
+                    <input type="hidden" name="offreId" value="<%= offre.id_offre %>">
+                    <button type="submit" class="btn btn-primary btn-sm">
+                        <i class="mdi mdi-pencil"></i> Modifier
+                    </button>
+                  </form>
+                  <form action="/recruteur/supprimer-offre" method="POST">
+                    <input type="hidden" name="offreId" value="<%= offre.id_offre %>">
+                    <button type="submit" class="btn btn-danger btn-sm">
+                      <i class="mdi mdi-trash-can"></i> Supprimer
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        <% }) %> 
+      </div>
+
+    </div>
+  </section>
+
+</body>
+</html>

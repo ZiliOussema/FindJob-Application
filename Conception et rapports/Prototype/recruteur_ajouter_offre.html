@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="css/recruteur_ajouter_offre.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Candidat</title>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <a class="navbar-brand" href="candidat.html">FindJob</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link" href="#">Home<span class="sr-only">(current)</span></a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="./candidatures.html">Acces Candidat</a>
+            </li>
+            <li class="nav-item active">
+              <a class="nav-link disabled" href="./recruteur_gestion_offres.html">Gestion Offres</a>
+            </li>
+            <li class="nav-item active">
+              <a class="nav-link disabled" href="./recruteur_gestion_candidatures.html">Gestion Candidatures</a>
+            </li>
+          </ul>
+          <ul class="navbar-nav ml-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="candidat_parametres.html">Paramètres</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="connexion.html">Déconnexion</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      
+      <div class="ajouterOffre">
+        <h1>Ajouter une offre</h1>
+        <div class="creerOrga">
+          <form action="#" method="post">
+            <label for="etat">Etat :</label><br>
+            <input type="text" id="etat" name="etat" required><br><br>
+            <label for="dateVal">Date de validite :</label><br>
+            <input type="date" id="dateVal" name="dateVal" required><br><br>
+            <label for="pieceDmd">Pièces demandées :</label><br>
+            <input type="text" id="pieceDmd" name="pieceDmd" required><br><br>
+            <label for="ficheExistante">Fiche de poste :</label><br>
+            <select id="ficheExistante" name="ficheExistante">
+                <option value="CDI">CDI</option>
+                <option value="CDD">CDD</option>
+                <option value="Stage">Stage</option>
+                <option value="Apprentissage">Apprentissage</option>
+                <option value="Freelance">Freelance</option>
+            </select>
+            <input type="submit" value="Créer l'offre">
+          </form>
+        </div>
+      </div>
+
+
+</body>
+</html>

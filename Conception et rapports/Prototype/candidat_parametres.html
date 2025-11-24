@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="css/candidat.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <title>Paramètres du Candidat</title>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <a class="navbar-brand" href="candidat.html">FindJob</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link" href="./candidatures.html">Mes candidatures</a>
+            </li>
+            <li class="nav-item active">
+              <a class="nav-link" href="./recruteur.html">Accès Recruteur</a>
+            </li>
+          </ul>
+        
+      
+        </div>
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="candidat_parametres.html">Paramètres</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="connexion.html">Déconnexion</a>
+          </li>
+        </ul>
+      
+      </nav>
+
+      
+      <h1>Paramètres du Candidat</h1>
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-md-6">
+            <form class="custom-form">
+              <div class="mb-3">
+                <label for="inputNom" class="form-label">Nom</label>
+                <input type="text" class="form-control" id="inputNom">
+              </div>
+              <div class="mb-3">
+                <label for="inputPrenom" class="form-label">Prénom</label>
+                <input type="text" class="form-control" id="inputPrenom">
+              </div>
+              <div class="mb-3">
+                <label for="inputDateNaissance" class="form-label">Date de naissance</label>
+                <input type="date" class="form-control" id="inputDateNaissance">
+              </div>
+              <div class="mb-3">
+                <label for="inputAdresse" class="form-label">Adresse Mail</label>
+                <input type="text" class="form-control" id="inputAdresse">
+              </div>
+              <div class="mb-3">
+                <label for="inputTel" class="form-label">Téléphone</label>
+                <input type="tel" class="form-control" id="inputTel">
+              </div>
+
+              <div class="text-center">
+                <button type="submit" class="btn center btn-primary btn-block mt-3">Modifier Profile</button>
+              </div>
+              <!--  changement de mot de  passe-->
+              <div class="mb-3">
+               <label for="inputPassword" class="form-label">Mot de passe</label>
+                <input type="password" class="form-control" id="inputPassword"  minlength="8">
+              </div>
+              <div class="mb-3">
+                <label for="inputPassword2" class="form-label">Confirmer mot de passe</label>
+                <input type="password" class="form-control" id="inputPassword2" minlength="8">
+              </div>
+              <div class="text-center">
+                <button type="submit" class="btn center btn-primary btn-block mt-3">Modifier Mot de passe</button>
+              </div>
+
+             
+  
+           
+            </form>
+          </div>
+        </div>
+      </div>
+</body>
+</html>

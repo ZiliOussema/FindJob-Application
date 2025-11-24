@@ -1,0 +1,324 @@
+<% include header_admin %>
+<body>
+  <% include navbar_admin %>
+  <section class="section">
+    <div class="container-fluid"> 
+      <div class="justify-content-center row">
+        <div class="col-lg-12">
+          <div class="candidate-list-widgets mb-4">
+            <form action="/admin/filter-users" method="POST" class="form-inline">
+              <div class="g-2 row">
+                <div class="col-lg-3">
+                  <div class="filler-job-form">
+                    <input id="exampleFormControlInput1" name="username" placeholder="Nom de l'utilisateur" type="search" class="form-control filler-job-input-box form-control mdi mdi-magnify" />
+                  </div>
+                </div>
+                <div class="col-lg-3">
+                  <select class="form-select" name="statut" id="accountTypeSelect" aria-label="Type de compte">
+                    <option value="" selected>Type de compte</option>
+                    <option value="candidat">Candidat</option>
+                    <option value="recruteur">Recruteur</option>
+                    <option value="administrateur">Administrateur</option>
+                  </select>
+                </div>
+                <div class="col-lg-3">
+                  <select class="form-select" name="actif" id="statusSelect" aria-label="Actif-ou-non">
+                    <option value="" selected>Actif ou non actif</option>
+                    <option value="1">Actif</option>
+                    <option value="0">Non actif</option>
+                  </select>
+                </div>
+                <div class="col-lg-3">
+                  <button type="submit" class="btn btn-primary">
+                    <i class="uil uil-filter"></i> Filter
+                  </button>
+                  <a class="btn btn-primary" href="/admin/users">
+                    <i class="uil uil-filter"></i> Réinitialiser
+                  </a>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="align-items-center row">
+            <div class="col-lg-8"></div>
+            <div class="col-lg-4">
+              <div class="candidate-list-widgets">
+                <div class="row">
+                  <div class="col-lg-5"></div>                                       
+                  <div class="col-lg-7">
+                    <a class="btn btn-primary" href="#" data-bs-toggle="modal" data-bs-target="#addUserModal">
+                      <i class="uil uil-filter"></i> Ajouter
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="candidate-list">
+            <% if (users.length === 0) { %>
+              <div class="alert alert-danger" role="alert">
+                Oops! Aucun utilisateur trouvé.
+              </div>
+            <% } %>
+            <% for (let i = 0; i < users.length; i++) { %>
+              <div class="candidate-list-box card mt-4">
+                <div class="p-4 card-body">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center">              
+                      <div class="candidate-list-content ms-3">
+                        <h5><%= users[i].prenom.toUpperCase()  %> <%= users[i].nom.toUpperCase() %> </h5>
+                        <ul class="list-inline">
+                          <li class="list-inline-item"><i class="mdi mdi-email"></i><%= users[i].adresseMail %></li>
+                          <li class="list-inline-item"><i class="mdi mdi-phone"></i> <%= users[i].telephone %> </li>
+                        </ul>
+                      </div>
+                    </div>
+                    <div class="d-flex">
+                      <% if (users[i].actif == 1 && users[i].statut != 'administrateur') { %>
+                        <a href="#" class="btn btn-danger btn-sm me-2" data-bs-toggle="modal" data-bs-target="#blockmodal" data-userid="<%= users[i].id_utilisateur %>">
+                          <i class="mdi mdi-account-cancel"></i> Bloquer 
+                        </a>
+                      <% } %>
+                      <% if (users[i].actif == 0 && users[i].statut != 'administrateur') { %>
+                        <a href="#" class="btn btn-success btn-sm me-2" data-bs-toggle="modal" data-bs-target="#activateUserModal" data-userid="<%= users[i].id_utilisateur %>">
+                          <i class="mdi mdi-account-check"></i> Activer
+                        </a>
+                      <% } %>
+                      <% if (users[i].statut != 'administrateur') { %>
+                        <a href="#" class="btn btn-warning btn-sm me-2" data-bs-toggle="modal" data-bs-target="#adminUserModal" data-userid="<%= users[i].id_utilisateur %>">
+                          <i class="mdi mdi-account-check"></i> Admin
+                        </a>
+                      <% } %>
+                      <a href="#" class="btn btn-primary btn-sm me-2" data-bs-toggle="modal" data-bs-target="#editUserModal" data-userid="<%= users[i].id_utilisateur %>" data-adressemail="<%= users[i].adresseMail %>" data-nom="<%= users[i].nom %>" data-prenom="<%= users[i].prenom %>" data-telephone="<%= users[i].telephone %>">
+                        <i class="mdi mdi-pencil"></i> Modifier
+                      </a>
+                    </div>
+                    
+                  </div>
+                </div>
+              </div>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal for Adding User -->
+  <div class="modal fade" id="addUserModal" tabindex="-1" aria-labelledby="addUserModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="addUserModalLabel">Ajouter Utilisateur</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="addUserForm" action="/admin/add-user" method="POST">
+            <div class="mb-3">
+              <label for="adresseMail" class="form-label">Adresse Mail</label>
+              <input type="email" class="form-control" id="adresseMail" name="adresseMail" required>
+            </div>
+            <div class="mb-3">
+              <label for="nom" class="form-label">Nom</label>
+              <input type="text" class="form-control" id="nom" name="nom" required>
+            </div>
+            <div class="mb-3">
+              <label for="prenom" class="form-label">Prénom</label>
+              <input type="text" class="form-control" id="prenom" name="prenom" required>
+            </div>
+            <div class="mb-3">
+              <label for="telephone" class="form-label">Téléphone</label>
+              <input type="text" class="form-control" id="telephone" name="telephone" required>
+            </div>
+            <div class="mb-3">
+              <label for="password" class="form-label">Mot de Passe</label>
+              <input type="password" class="form-control" id="password" name="password" required>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+              <button type="submit" class="btn btn-primary" name="ajout" value="ajouter">Ajouter</button>
+          </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for Blocking User -->
+  <div class="modal fade" id="blockmodal" tabindex="-1" aria-labelledby="blockConfirmationModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteConfirmationModalLabel">Confirmation de blocage</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Êtes-vous sûr de vouloir bloquer cet utilisateur ?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                <a id="confirmBlockButton" class="btn btn-danger" href="#">Bloquer</a>
+            </div>
+        </div>
+    </div>
+  </div>
+
+
+  <!-- Modal for Activating User -->
+  <div class="modal fade" id="activateUserModal" tabindex="-1" aria-labelledby="activateUserModal" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="activateConfirmationModalLabel">Confirmation d' activation</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Êtes-vous sûr de vouloir activer cet utilisateur ?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                <a id="confirmActivateButton" class="btn btn-success" href="#">Activer</a>
+            </div>
+        </div>
+    </div>
+  </div>
+
+  <!-- Modal for Setting Admin-->
+  <div class="modal fade" id="adminUserModal" tabindex="-1" aria-labelledby="adminUserModal" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="activateConfirmationModalLabel">Confirmation d' attribution rôle admin</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Êtes-vous sûr de vouloir attribuer le rôle administrateur à cet utilisateur ?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                <a id="confirmAdminButton" class="btn btn-success" href="#">Confirmer</a>
+            </div>
+        </div>
+    </div>
+  </div>
+
+
+<!-- EDIT USER MODAL -->
+  <div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="editUserModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="editUserModalLabel">Modifier Utilisateur</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="editUserForm" action="/admin/update-user" method="POST">
+            <input type="hidden" id="editUserId" name="userId">
+            <div class="mb-3">
+              <label for="editUserAdresseMail" class="form-label">Adresse Mail</label>
+              <input type="email" class="form-control" id="editUserAdresseMail" name="adresseMail" readonly >
+            </div>
+            <div class="mb-3">
+              <label for="editUserNom" class="form-label">Nom</label>
+              <input type="text" class="form-control" id="editUserNom" name="nom"  required>
+            </div>
+            <div class="mb-3">
+              <label for="editUserPrenom" class="form-label">Prénom</label>
+              <input type="text" class="form-control" id="editUserPrenom" name="prenom"  required>
+            </div>
+            <div class="mb-3">
+              <label for="editUserTelephone" class="form-label">Téléphone</label>
+              <input type="text" class="form-control" id="editUserTelephone" name="telephone" required>
+            </div>
+            <div class="mb-3">
+              <label for="editUserPassword" class="form-label">Mot de Passe</label>
+              <input type="password" class="form-control" id="editUserPassword" name="password" >
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+              <button type="submit" class="btn btn-primary">Modifier</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const blockModal = document.getElementById('blockmodal');
+        const activateUserModal = document.getElementById('activateUserModal');
+        const adminUserModal = document.getElementById('adminUserModal');
+        const editUserModal = document.getElementById('editUserModal');
+  
+        blockModal.addEventListener('show.bs.modal', function(event) {
+            const button = event.relatedTarget;
+            const userId = button.getAttribute('data-userid');
+            const confirmBlockButton = document.getElementById('confirmBlockButton');
+            confirmBlockButton.href = `/admin/deactivate-user/${userId}`;
+        });
+  
+        activateUserModal.addEventListener('show.bs.modal', function(event) {
+            const button = event.relatedTarget;
+            const userId = button.getAttribute('data-userid');
+            const confirmActivateButton = document.getElementById('confirmActivateButton');
+            confirmActivateButton.href = `/admin/activate-user/${userId}`;
+        });
+  
+        adminUserModal.addEventListener('show.bs.modal', function(event) {
+            const button = event.relatedTarget;
+            const userId = button.getAttribute('data-userid');
+            const confirmAdminButton = document.getElementById('confirmAdminButton');
+            confirmAdminButton.href = `/admin/set-admin/${userId}`;
+        });
+  
+        editUserModal.addEventListener('show.bs.modal', function(event) {
+            const button = event.relatedTarget;
+            const userId = button.getAttribute('data-userid');
+            const adresseMail = button.getAttribute('data-adressemail');
+            const nom = button.getAttribute('data-nom');
+            const prenom = button.getAttribute('data-prenom');
+            const telephone = button.getAttribute('data-telephone');
+            const password = button.getAttribute('data-password');
+  
+            document.getElementById('editUserId').value = userId;
+            document.getElementById('editUserAdresseMail').value = adresseMail;
+            document.getElementById('editUserNom').value = nom;
+            document.getElementById('editUserPrenom').value = prenom;
+            document.getElementById('editUserTelephone').value = telephone;
+            document.getElementById('editUserPassword').value = password;
+        });
+    });
+  </script>
+  
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const alertMessage = "<%= alertMessage %>";
+        if (alertMessage === 'success') {
+            alert('L\'utilisateur a été créée avec succès');
+        } else if (alertMessage === 'duplicate') {
+            alert('Une utilisateur avec cette adresse mail existe déjà');
+        } else if (alertMessage === 'error') {
+            alert('Une erreur s\'est produite');
+        }
+        else if (alertMessage === 'deactivated') {
+          alert('L\'utilisateur a été bloquée avec succès');
+        } 
+        else if (alertMessage === 'activated') {
+          alert('L\'utilisateur a été activée avec succès');
+        }
+        else if (alertMessage === 'admin') {
+          alert('L\'utilisateur a été attribué le rôle administrateur avec succès');
+        }
+        else if (alertMessage === 'updated') {
+          alert('L\'utilisateur a été modifié avec succès');
+        }
+    });
+  </script>
+</body>
+</html>
